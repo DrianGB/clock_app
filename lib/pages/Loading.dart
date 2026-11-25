@@ -10,7 +10,7 @@ class Loading extends StatefulWidget{
 class _Loading extends State<Loading>{
 
   @override
-  void initState() {
+  void initState() async {
     Future.delayed(Duration(seconds: 5),(){
       Navigator.pushReplacementNamed(context, "/Home");
     });

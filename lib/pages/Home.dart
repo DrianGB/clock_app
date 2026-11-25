@@ -16,31 +16,32 @@ class _Home extends State<Home>{
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage("assets/background.jpg"),
-                fit: BoxFit.cover
+                fit: BoxFit.fill
               )
             ),
             child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 3,
-                    children: [
-                      Icon(
-                        Icons.location_pin,
-                        size: 20,
-                        color:Colors.white
-                      ),
-                      Text(
-                        "Choice Location",
-                        style:TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
-                        )
+                  TextButton.icon(onPressed: (){
+                      Navigator.pushNamed(context, "/ChoiceLocation");
+                    }, 
+                    label: Text(
+                      "Choice Location",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize:15,
+                        fontWeight: FontWeight.w400
                       )
-                    ],
-                  ),
+                    ),
+                    icon: Icon(
+                          Icons.location_pin,
+                          size: 20,
+                          color:Colors.white
+                        ),
+                  )
+                  ,
+                  SizedBox(height:5),
                   Text(
                     "10.00 PM",
                     style:TextStyle(
@@ -49,6 +50,15 @@ class _Home extends State<Home>{
                       color:Colors.white
                     )
                   ),
+                  SizedBox(height:15),
+                  Text(
+                    "Indonesian in Java",
+                    style: TextStyle(
+                      color:Colors.white,
+                      fontSize:15,
+                      fontWeight: FontWeight.w400
+                    )
+                  )
                 ],
               ),
             ),
