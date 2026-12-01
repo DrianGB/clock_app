@@ -6,6 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:card_app/utils/variableGlobal.dart';
 
 class Loading extends StatefulWidget{
+  const Loading({super.key});
+
   @override
   State<Loading> createState() => _Loading();
 }
@@ -13,31 +15,28 @@ class Loading extends StatefulWidget{
 class _Loading extends State<Loading>{
   final SharedPreferencesAsync _pref = SharedPreferencesAsync();
 
-  String time = "";
-
   void timeConfiguration() async {
     String? locationBefore = await _pref.getString(Prefkey.location); 
     ServiceClock serviceClock = (locationBefore == null) ? ServiceClock():ServiceClock(locationBefore);
 
     Map<String,dynamic>? resultTime = await serviceClock.getClock();
 
-    setState(() {
-      time = resultTime?["utc_offset"];
+    late int hoursOffset;
+
+    DateTime date = DateTime.tryParse(resultTime?["datetime"]) ?? DateTime(0);
+    hoursOffset = int.tryParse(((resultTime?["utc_offset"] ?? "0") as String).substring(1,3)) ?? 0;
+    date = date.add(Duration(hours: hoursOffset));
+
+    Navigator.pushReplacementNamed(context, "/Home",arguments: {
+      "location": locationBefore ?? "/Asia/Jakarta",
+      "datetime": date.toString()
     });
   }
   
   @override
   void initState(){
+    super.initState();
     timeConfiguration();
-
-    ServiceClock serviceClock = ServiceClock();
-
-    serviceClock.getClock()
-      .then((value){
-        setState((){
-          time = value?["datetime"];
-        });
-      });
   }
 
   @override

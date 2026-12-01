@@ -24,6 +24,16 @@ class _ChoiceLocation extends State<ChoiceLocation>{
           color: Colors.white
         ),
       ),
+      body: ListView.builder(
+        itemCount: 10,
+        itemBuilder: (build,index){
+            return ListTile(
+              leading: const CircleAvatar(
+                
+              ),
+            );
+          },
+        ),
     );   
   }
 }

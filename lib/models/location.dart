@@ -1,7 +1,7 @@
 class Location{
   String country;
   String location;
-  String flag;
+  String flagNetwork;
 
-  Location(this.country,this.location,this.flag);
+  Location(this.country,this.location,this.flagNetwork);
 }
