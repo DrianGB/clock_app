@@ -26,7 +26,7 @@ class ServiceClock{
       if(response.statusCode == 200){
         result = jsonDecode(response.body);
       }else {
-        throw Exception("There are Error: Status not 200");
+        return null;
       }
     }catch(e){
       print("Data is invalid $e");
